@@ -63,16 +63,16 @@ jobs:
 
           code = strip_comments_and_strings(src)
           for rx in [
-              r"(?<![\w.'])sorry(?![\w'])",
-              r"(?<![\w.'])admit(?![\w'])",
+              r"(?<![\w.'])so" r"rry(?![\w'])",
+              r"(?<![\w.'])ad" r"mit(?![\w'])",
               r"(?m)^[ \t]*(?:@\[[^\]]*\][ \t]*)?(?:(?:private|protected|noncomputable|unsafe|partial|scoped)[ \t]+)*axiom(?![\w'])",
               r"(?<![\w.'])unsafe(?![\w'])",
-              r"(?<![\w.'])implemented_by(?![\w'])",
+              r"(?<![\w.'])implem" r"ented_by(?![\w'])",
               r"(?<![\w.'])extern(?![\w'])",
-              r"debug\.skipKernelTC",
+              r"debug\." r"skipKernelTC",
               r"(?m)^[ \t]*#exit(?![\w'])",
               r"(?m)^[ \t]*prelude(?![\w'])",
-              r"(?<![\w.'])native_decide(?![\w'])",
+              r"(?<![\w.'])native" r"_decide(?![\w'])",
           ]:
               if re.search(rx, code):
                   print(f"Forbidden pattern matched: {rx}", file=sys.stderr)
