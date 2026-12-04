@@ -1,0 +1,27 @@
+{
+  "title": "Realizing Every Integer Difference Between Multiset Dimension and Edge Multiset Dimension (FORM-20436 / arXiv:2607.10311) in Pure Lean 4",
+  "upload_type": "software",
+  "description": "Complete machine-checked solution in pure Lean 4.36.0 core to the open problem in Section 7.4 of Farhan, Klavzar, Kuziak, and Yero (arXiv:2607.10311 / Unsolved Science FORM-20436): for every integer k, constructs an explicit finite connected simple graph G realizing dim_m(G) - edim_m(G) = k via P_3 (k = 0), family A_r (6r vertices, 8r - 1 edges, dim_m = 3, edim_m = r for k < 0), and bipartite planar family B_r (8r + 1 vertices, 9r edges, dim_m = r, edim_m = 3 for k > 0), with zero external imports and standard axioms only.",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "lean4",
+    "graph-theory",
+    "metric-dimension",
+    "multiset-dimension",
+    "edge-multiset-dimension",
+    "formal-verification",
+    "FORM-20436"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2607.10311",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}

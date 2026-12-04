@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Realizing Every Integer Difference Between Multiset Dimension and Edge Multiset Dimension (FORM-20436 / arXiv:2607.10311) in Pure Lean 4"
+message: "If you use this formalization, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Takeyama"
+    given-names: "Keito"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: "MIT"
+repository-code: "https://github.com/sntntHb/multiset-edge-diff-lean4"
+keywords:
+  - "lean4"
+  - "graph-theory"
+  - "metric-dimension"
+  - "multiset-dimension"
+  - "edge-multiset-dimension"
+  - "formal-verification"
+  - "FORM-20436"

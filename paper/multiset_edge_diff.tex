@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Realizing Every Integer Difference Between Multiset Dimension and Edge Multiset Dimension (FORM-20436)}
+\author{Keito Takeyama (GitHub: \texttt{sntntHb})}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open realization problem in Section~7.4 of Farhan, Klav\v{z}ar, Kuziak, and Yero (\emph{Multiset resolvability parameters in graphs: A survey with new results and open problems}, arXiv:2607.10311, Unsolved Science \texttt{FORM-20436}): for every integer $k \in \mathbb{Z}$, there exists a finite connected simple graph $G$ whose multiset dimension $\mathrm{dim}_m(G)$ and edge multiset dimension $\mathrm{edim}_m(G)$ satisfy
+\[
+  \mathrm{dim}_m(G) - \mathrm{edim}_m(G) = k.
+\]
+Zero difference is realized by $P_3$ ($\mathrm{dim}_m(P_3)=\mathrm{edim}_m(P_3)=1$). Negative differences $k < 0$ are realized by a $6r$-vertex graph family $A_r$ ($r = 3 - k \ge 4$) with $\mathrm{dim}_m(A_r) = 3$ and $\mathrm{edim}_m(A_r) = r$. Positive differences $k > 0$ are realized by an $(8r+1)$-vertex bipartite planar graph family $B_r$ ($r = k + 3 \ge 4$) with $\mathrm{dim}_m(B_r) = r$ and $\mathrm{edim}_m(B_r) = 3$. The entire construction and proof are formalized in pure Lean~4.36.0 core with zero external imports and standard axioms only.
+\end{abstract}
+
+\section{Definitions and Statement}
+For a finite connected simple graph $G = (V,E)$ and an ordered list (or nonempty subset) $S \subseteq V$, the multiset distance representation of $v \in V$ is $r_m(v \mid S) = \{ d_G(v, s) : s \in S \}$ as a multiset. The edge distance to an edge $e = uv \in E$ is $d_G(e, s) = \min(d_G(u, s), d_G(v, s))$, and its edge multiset representation is $r_{em}(e \mid S) = \{ d_G(e, s) : s \in S \}$. The multiset dimension $\mathrm{dim}_m(G)$ and edge multiset dimension $\mathrm{edim}_m(G)$ are the minimum cardinalities of resolving sets $S$ making $v \mapsto r_m(v \mid S)$ (resp.\ $e \mapsto r_{em}(e \mid S)$) injective; in pure Lean~4 we show existence of finite connected graphs where both parameters are attained and finite.
+
+\begin{theorem}[Main Realization Theorem, formalized as \texttt{main\_difference\_realization}]
+For every integer $k \in \mathbb{Z}$, there exist $n \in \mathbb{N}$ and a connected simple graph $G$ on $\mathrm{Fin}\; n$ such that $\mathrm{dim}_m(G) = d$, $\mathrm{edim}_m(G) = e$, and $d - e = k$ in $\mathbb{Z}$.
+\end{theorem}
+
+\section{Case $k = 0$: The Path $P_3$}
+The 3-vertex path $P_3$ has endpoint resolving set $S = \{0\}$, giving $[0], [1], [2]$ on vertices and $[0], [1]$ on its two edges, hence $\mathrm{dim}_m(P_3) = \mathrm{edim}_m(P_3) = 1$.
+
+\section{Case $k < 0$: Family $A_r$ ($r = 3 - k \ge 4$)}
+For $r \ge 4$, $A_r$ has $6r$ vertices and $8r - 1$ edges formed from an initial leaf $L_0$ attached to $u_0$, $r$ 5-vertex gadgets indexed $i \in \{0,\dots,r-1\}$ along spine vertices $u_i, w_i, v_i$ with edges $u_i w_i, w_i v_i$, and inter-gadget bridges $v_i - g_i - u_{i+1}$ for $0 \le i \le r-2$. For $i < r - 1$, gadget $i$ attaches $x_i$ to $u_i, w_i, y_i$ and $y_i$ to $v_i$; for $i = r - 1$, it mirrors this by attaching $y_{r-1}$ to $u_{r-1}, x_{r-1}$ and $x_{r-1}$ to $w_{r-1}, v_{r-1}$.
+
+\begin{itemize}
+\item \textbf{Vertex upper bound $\mathrm{dim}_m(A_r) \le 3$:} The 3-vertex set $S_V = \{u_0, L_0, y_{r-1}\}$ resolves all vertices via an explicit multiset decoder separating $[d(u_0,z), d(L_0,z), d(y_{r-1},z)]$.
+\item \textbf{Vertex lower bound $\mathrm{dim}_m(A_r) \ge 3$:} Since $w_0$ is adjacent to three distinct vertices $u_0, v_0, x_0$ with distinct neighbor pairs, no 1- or 2-vertex set can resolve all vertices.
+\item \textbf{Edge lower bound $\mathrm{edim}_m(A_r) \ge r$:} Each region $R_i = \{w_i, x_i, y_i\}$ has boundary $\{u_i, v_i\}$. Any set disjoint from $R_i$ assigns equal multiset distance codes to edges $w_i x_i$ and $x_i y_i$. Disjointness of $R_0,\dots,R_{r-1}$ gives $|S| \ge r$.
+\item \textbf{Edge upper bound $\mathrm{edim}_m(A_r) \le r$:} Choosing $S_E = \{y_0, \dots, y_{r-1}\}$ produces an $r$-element edge multiset whose frequency counts modulo $4$, maximum values, and parity statistics uniquely decode all $8r-1$ edges.
+\end{itemize}
+
+\section{Case $k > 0$: Bipartite Planar Family $B_r$ ($r = k + 3 \ge 4$)}
+For $r \ge 4$, $B_r$ has $8r + 1$ vertices and $9r$ edges formed from $L_0$ attached to $u_0$, $r$ 7-vertex gadgets on $(u_i, c_i, b_i, x_i, y_i, a_i, v_i)$ with edges $u_i c_i, c_i v_i, c_i b_i, u_i x_i, x_i a_i, a_i y_i, y_i v_i$, a 3-edge bridge $v_0 - g_{0a} - g_{0b} - u_1$ between gadgets $0$ and $1$, and 2-edge bridges $v_{k+1} - g_k - u_{k+2}$ for $0 \le k \le r-3$.
+
+\begin{itemize}
+\item \textbf{Edge upper bound $\mathrm{edim}_m(B_r) \le 3$:} The set $\{u_0, L_0, v_{r-1}\}$ produces triples of the form $[0, 0, 4r-1]$ for $L_0 u_0$ and $[a, a+1, b]$ for all other edges, decoded uniquely via the 3-edge parity break on bridge $0$.
+\item \textbf{Edge lower bound $\mathrm{edim}_m(B_r) \ge 3$:} The vertex $c_0$ has degree 3 with distinct neighbors $u_0, v_0, b_0$, forcing $|S| \ge 3$.
+\item \textbf{Vertex lower bound $\mathrm{dim}_m(B_r) \ge r$:} Disjoint regions $R_i = \{c_i, b_i, x_i, y_i, a_i\}$ have boundary $\{u_i, v_i\}$, and every vertex outside $R_i$ is equidistant to $a_i$ and $b_i$, forcing $|S \cap R_i| \ge 1$.
+\item \textbf{Vertex upper bound $\mathrm{dim}_m(B_r) \le r$:} Choosing $S_V = \{a_0, \dots, a_{r-1}\}$ separates $a_0$ (unique parity shifted by $+1$ due to the length-3 bridge $g_{0a}$--$g_{0b}$) from $a_1,\dots,a_{r-1}$. Extraction of the unique minority-parity entry $d_0$ and majority-parity minimum recovers every vertex uniquely.
+\end{itemize}
+
+\section{Formal Verification}
+The proof in \texttt{MultisetEdgeDiff.lean} compiles cleanly in pure Lean~4.36.0 core with zero external imports, zero warnings, and axioms restricted strictly to \texttt{[propext, Classical.choice, Quot.sound]}. Independent pure-Python verification (\texttt{verify\_all.py}) cross-checks all finite formulas, invariants, and brute-force lower bounds for $r = 4$ and parametric ranges $r = 4..40$.
+
+\end{document}
