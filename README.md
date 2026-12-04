@@ -1,5 +1,6 @@
 # FORM-20436: Realizing Every Integer Difference `dim_m(G) - edim_m(G) = k` in Pure Lean 4
 
+[![Verify Lean 4](https://github.com/sntntHb/multiset-edge-diff-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/multiset-edge-diff-lean4/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24817230.svg)](https://doi.org/10.5281/zenodo.24817230)
 
 Machine-checked resolution of **FORM-20436** — the open problem in Section 7.4 of:
