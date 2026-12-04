@@ -1,8 +1,15 @@
 # FORM-20436: Realizing Every Integer Difference `dim_m(G) - edim_m(G) = k` in Pure Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24817230.svg)](https://doi.org/10.5281/zenodo.24817230)
+
 Machine-checked resolution of **FORM-20436** — the open problem in Section 7.4 of:
 
 > Farhan, Klavžar, Kuziak, and Yero, *"Multiset resolvability parameters in graphs: A survey with new results and open problems"*, `arXiv:2607.10311` (July 2026).
+
+## Zenodo Archive
+
+- **Version `v1.0.0` DOI:** [`10.5281/zenodo.24817230`](https://doi.org/10.5281/zenodo.24817230)
+- **Concept DOI (all versions):** [`10.5281/zenodo.24817229`](https://doi.org/10.5281/zenodo.24817229)
 
 ## Main Result
 
